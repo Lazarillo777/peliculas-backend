@@ -1,10 +1,15 @@
 const { Schema, model } = require('mongoose');
 
 const ProductoraSchema = new Schema({
-    nombre: { type: String, required: true },
-    estado: { type: String, enum: ['Activo', 'Inactivo'], required: true },
-    fechaCreacion: { type: Date, default: Date.now },
-    fechaActualizacion: { type: Date, default: Date.now },
+    nombreDeLaProductora: { type: String, required: true },
+    estado: {
+  type: String,
+  enum: ['Activa', 'Inactiva'], // 👈 cambia aquí
+  required: true
+},
+
+    fechaDeCreacion: { type: Date, default: Date.now },
+    fechaDeActualizacion: { type: Date, default: Date.now },
     slogan: { type: String, required: true },
     descripcion: { type: String, required: true }
 });

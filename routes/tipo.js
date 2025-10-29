@@ -1,5 +1,5 @@
 const { Router } = require('express');
-const Marca = require('../models/Tipo');
+const Tipo = require('../models/Tipo');
 const { validationResult, check } = require('express-validator');
 
 const router = Router();
@@ -8,7 +8,9 @@ router.post(
     '/',
     [
         check('nombre', 'El nombre es obligatorio').not().isEmpty(),
-        check('estado', 'El estado es obligatorio').isIn(['Activo', 'Inactivo'])
+        check('fechaCreacion', 'La fecha de creación es obligatoria').isDate(),
+        check('fechaActualizacion', 'La fecha de actualización es obligatoria').isDate(),
+        check('descripcion', 'La descripción es obligatoria').not().isEmpty()
     ],
     async (req, res) => {
         const errors = validationResult(req); // Si hay errores de validación
@@ -18,22 +20,12 @@ router.post(
 
 
         try {
-            const tipo = new Tipo();            
-            tipo.serial = req.body.serial;
-            tipo.titulo = req.body.titulo;
-            tipo.sinopsis = req.body.sinopsis;
-            tipo.url = req.body.url;
-            tipo.imagen = req.body.imagen;
+            const tipo = new Tipo();  
+            tipo.nombre = req.body.nombre;
             tipo.fechaCreacion = Date.now();
             tipo.fechaActualizacion = Date.now();
-            tipo.añoEstreno = req.body.añoEstreno;
-            tipo.generoPrincipal = req.body.generoPrincipal;
-            tipo.directorPrincipal = req.body.directorPrincipal;
-            tipo.productora = req.body.productora;
-            tipo.tipo = req.body.tipo;
-            tipo.director = req.body.director;
-            tipo.productora = req.body.productora;
-
+            tipo.descripcion = req.body.descripcion;
+        
             await tipo.save();
             res.status(201).json(tipo);
 
@@ -45,10 +37,14 @@ router.post(
 );
 
 router.get('/', async (req, res) => {
-    try {
-        const tipos = await Tipo.find();
+ try {
+        const tipos = await Tipo.find().populate([
+            { path: 'nombre', select: 'nombre' },
+            { path: 'fechaCreacion', select: 'fechaCreacion' },
+            { path: 'fechaActualizacion', select: 'fechaActualizacion' },
+            { path: 'descripcion', select: 'descripcion' },
+        ]);
         res.json(tipos);
-
     } catch (error) {
         console.error(error);
         res.status(500).json({ msg: 'Error en el servidor' });

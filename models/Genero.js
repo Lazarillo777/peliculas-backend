@@ -1,11 +1,30 @@
 const { Schema, model } = require('mongoose');
 
 const GeneroSchema = new Schema({
-    nombre: { type: String, required: true },
-    estado: { type: String, required: true, enum: ['Activo', 'Inactivo'], default: 'Activo' },
-    fechaCreacion: { type: Date, default: Date.now },
-    fechaActualizacion: { type: Date, default: Date.now },
-    descripcion: { type: String, required: true }
+  nombres: {
+    type: String,
+    required: true,
+    unique: true
+  },
+  estado: {
+    type: String,
+    enum: ['Activo', 'Inactivo'], // 👈 cambia esto
+    default: 'Activo'
+  },
+
+  fechaCreacion: {
+    type: Date,
+    default: new Date()
+  },
+  fechaActualizacion: {
+    type: Date,
+    default: new Date()
+  },
+  descripcion: {
+    type: String,
+    required: false
+  }
 });
 
+// Exporta solo el modelo
 module.exports = model('Genero', GeneroSchema);
