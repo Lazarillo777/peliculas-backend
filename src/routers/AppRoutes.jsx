@@ -4,11 +4,12 @@ import Directores from '../components/directores/Directores';
 import Productoras from '../components/productoras/Productoras';
 import Medias from '../components/medias/Medias';
 import Tipos from '../components/tipos/Tipos';
+import '../styles/AppRoutes.css';
 
 export default function AppRoutes() {
     return (
         <Router>
-            <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+            <nav className="navbar navbar-expand-lg navbar-dark bg-dark rubik-lines-regular">
                 <div className="container-fluid">
                     <Link className="navbar-brand" to="/">
                         🎬 Películas
@@ -17,10 +18,10 @@ export default function AppRoutes() {
                         className="navbar-toggler"
                         type="button"
                         data-bs-toggle="collapse"
-                        data-bs-target="#navbarNav"
+                        data-bs-target="#navbarNav"  
                         aria-controls="navbarNav"
                         aria-expanded="false"
-                        aria-label="Toggle navigation"
+                        aria-label="Toggle navigation"  
                     >
                         <span className="navbar-toggler-icon"></span>
                     </button>
@@ -59,6 +60,7 @@ export default function AppRoutes() {
                     </div>
                 </div>
             </nav>
+
 
             <Routes>
                 <Route path="/" element={<Generos />} />

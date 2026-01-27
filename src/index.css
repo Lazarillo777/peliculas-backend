@@ -31,8 +31,9 @@ body {
 }
 
 h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+  font-family: "Rubik Lines", system-ui;
+  font-weight: 400;
+  font-style: normal;
 }
 
 button {
@@ -46,6 +47,14 @@ button {
   cursor: pointer;
   transition: border-color 0.25s;
 }
+
+.bbh-bartle-regular {
+  font-family: "BBH Bartle", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
 button:hover {
   border-color: #646cff;
 }
