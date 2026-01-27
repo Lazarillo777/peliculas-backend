@@ -1,0 +1,11 @@
+const { Schema, model } = require('mongoose');
+
+const TipoSchema = new Schema({
+    nombre: { type: String, required: true },
+    fechaCreacion: { type: Date, default: Date.now },
+    fechaActualizacion: { type: Date, default: Date.now },
+    descripcion: { type: String, required: true }
+});
+
+
+module.exports = model('Tipo', TipoSchema);
